@@ -15,7 +15,7 @@ export const faceService = {
 
     try {
       const formData = new FormData();
-      formData.append('image', image);
+      formData.append('image', image, 'capture.jpg');
 
       const response = await api.post<FaceAuthenticationResponse>(
         '/face/authenticate',
@@ -44,7 +44,7 @@ export const faceService = {
 
     try {
       const formData = new FormData();
-      formData.append('image', data.image);
+      formData.append('image', data.image, 'face.jpg');
       formData.append('username', data.username);
 
       const response = await api.post<FaceRegistrationResponse>(

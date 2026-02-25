@@ -15,11 +15,11 @@ export const authService = {
 
     try {
       const response = await api.post<LoginResponse>('/auth/login', credentials);
-      
+
       if (response.data.token) {
         localStorage.setItem('auth_token', response.data.token);
       }
-      
+
       return response.data;
     } catch (error: unknown) {
       if (error && typeof error === 'object' && 'response' in error) {
@@ -72,18 +72,18 @@ export const authService = {
         formData.append('username', credentials.username);
         formData.append('email', credentials.email);
         formData.append('password', credentials.password);
-        formData.append('faceImage', credentials.faceImage);
+        formData.append('faceImage', credentials.faceImage, 'face.jpg');
 
         const response = await api.post<SignupResponse>('/auth/signup', formData, {
           headers: {
             'Content-Type': 'multipart/form-data',
           },
         });
-        
+
         if (response.data.token) {
           localStorage.setItem('auth_token', response.data.token);
         }
-        
+
         return response.data;
       } else {
         // Regular signup without face
@@ -92,11 +92,11 @@ export const authService = {
           email: credentials.email,
           password: credentials.password,
         });
-        
+
         if (response.data.token) {
           localStorage.setItem('auth_token', response.data.token);
         }
-        
+
         return response.data;
       }
     } catch (error: unknown) {

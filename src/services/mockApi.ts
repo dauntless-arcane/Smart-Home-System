@@ -20,19 +20,28 @@ function delay(ms: number): Promise<void> {
 }
 
 export const mockAuth = {
-  async login(username: string, _password: string): Promise<LoginResponse> {
+  async login(username: string, password: string): Promise<LoginResponse> {
     await delay(500);
 
-    // Simulate successful login
+    const DEMO_USERNAME = 'demo';
+    const DEMO_PASSWORD = 'demo123';
+
+    if (username === DEMO_USERNAME && password === DEMO_PASSWORD) {
+      return {
+        success: true,
+        user: {
+          id: '1',
+          username: DEMO_USERNAME,
+          email: 'demo@smarthome.com',
+        },
+        token: 'mock_token_' + Date.now(),
+        message: 'Login successful',
+      };
+    }
+
     return {
-      success: true,
-      user: {
-        id: '1',
-        username: username || 'Demo User',
-        email: 'demo@smarthome.com',
-      },
-      token: 'mock_token_' + Date.now(),
-      message: 'Login successful',
+      success: false,
+      message: 'Invalid credentials. Use demo / demo123 for the demo login.',
     };
   },
 
